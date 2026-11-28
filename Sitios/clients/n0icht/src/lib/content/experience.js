@@ -18,47 +18,56 @@ export const experience = {
       id: "baufest",
       company: "Baufest",
       client: "BBVA",
-      // TODO(content): rol y resultados reales de Baufest.
       role: "Software Engineer",
       start: "2025",
       end: "2026",
-      summary: "Backend work on banking systems inside a large, regulated delivery pipeline.",
+      summary: "Designed and delivered backend services and fullstack HR workflows for a banking platform used across a 6,000-employee organization.",
       outcomes: [
-        "Shipped backend changes inside an environment where correctness and audit trails are the default.",
-        "Worked across team boundaries: APIs, data access and deployment inside an existing platform.",
+        "Centralized employee workflows: leave, overtime, delegations, compensation and budgeting into a unified, traceable platform.",
+        "Owned the Budget Automation module end-to-end: frontend, backend, business logic and database integration.",
+        "Fixed legacy CI/CD failures that forced manual artifact deployments, restoring automated delivery across project instances.",
+        "Replaced duplicated implementations with reusable modules, simplifying business logic and reducing maintenance overhead.",
+        "Built tested application flows covering edge cases, failure paths and integrations, enforcing >80% test coverage with Pytest, Vitest, SonarQube and Chimera.",
+        "Codified banking frontend patterns into an AI-assisted development workflow, accelerating consistent UI implementation."
       ],
-      stack: ["Backend services", "Banking platform", "CI/CD"],
-      todo: true,
+      stack: ["Python", "Java", "Flask", "Vue 3", "Pytest", "Vitest", "Cloud Build", "Jenkins", "SonarQube", "CI/CD", "AI"],
+      
     },
     {
       id: "janos",
       company: "Jano's Eventos",
-      // TODO(content): rol y resultados reales de Jano's Eventos.
       role: "Software Engineer",
       start: "2024",
       end: "2024",
-      summary: "Built and operated the software behind an events company's day-to-day operations.",
+      summary: "Re-engineered a fragile PHP 5 event-management platform into a modular Python architecture, making it faster, maintainable and reproducible.",
       outcomes: [
-        "Turned manual, spreadsheet-driven work into a small system the team actually uses.",
-        "Owned the full path: scoping, building, deploying and keeping it running.",
+        "Rebuilt legacy backend services with Python and Flask, improving API response times by ~25–35%.",
+        "Decomposed tightly coupled functionality into microservices, replacing an unreliable legacy architecture.",
+        "Containerized application services and dependencies with Docker Compose, reducing developer environment setup from several hours to under 20 minutes.",
+        "Introduced GitHub Actions CI/CD workflows, replacing error-prone manual deployment processes with repeatable validation and delivery.",
+        "Reverse-engineered undocumented PHP business logic, translating legacy behavior into maintainable services with minimal existing documentation.",
+        "Worked directly with the product owner to clarify requirements, communicate technical constraints and deliver the platform modernization."
       ],
-      stack: ["Backend services", "Databases", "Deployment"],
-      todo: true,
+      stack: ["Python", "Flask", "PHP", "PostgreSQL", "Docker", "Docker Compose", "GitHub Actions", "Microservices"],
+      
     },
     {
       id: "nodus",
       company: "Nodus Company",
-      // TODO(content): rol y resultados reales de Nodus Company.
-      role: "Software Engineer",
+      role: "Fullstack Developer",
       start: "2021",
       end: "2024",
-      summary: "Three years building backend services and APIs for products going from zero to production.",
+      summary: "Built and maintained customer-facing platforms and backend services across banking, e-commerce, accommodation and digital products.",
       outcomes: [
-        "Took services from a blank repo to running in production: design, build, deploy, observe.",
-        "Kept the systems boring: typed contracts, small changes, tested paths.",
+        "Automated repetitive ICBC QA checks with Python, Selenium and Playwright, reducing daily validation from a full workday to 1–2 hours and saving 10+ hours of manual QA work weekly.",
+        "Took Issue Colors from a blank repository to a customer-facing production website, delivering its frontend and interactive video tutorial experience.",
+        "Modernized ICBC's credit-card benefits experience, building responsive interfaces resilient to dynamically changing content and image dimensions.",
+        "Extended Cowanners' GraphQL backend, independently implementing API functionality while learning the technology mid-project.",
+        "Built Python automation tools and backend services across enterprise and customer-facing applications, reducing repetitive manual work and supporting product delivery.",
+        "Collaborated across development and QA teams, delivering features, troubleshooting production issues and maintaining existing applications."
       ],
-      stack: ["Backend services", "APIs", "Cloud"],
-      todo: true,
+      stack: ["Python", "Node.js", "Express.js", "NestJS", "GraphQL", "MongoDB", "MySQL", "Selenium", "Playwright", "Jest", "GCP", "Automation"],
+      
     },
   ],
 };
