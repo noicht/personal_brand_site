@@ -196,10 +196,11 @@ jobs:
         if: steps.changes.outputs.general == 'true'
         run: docker build -t general -f Sitios/services/general/Dockerfile Sitios
 
-      # El runner entra por SSH a la IP pública de cada servidor (HETZNER_HOST y HETZNER_PROD_HOST),
+      # El runner entra por SSH a la IP pública de cada servidor (HETZNER_HOST y, si está cargado,
+      # HETZNER_PROD_HOST; sin ese secreto se despliega solo en QA),
       # con el usuario HETZNER_USER y la clave privada HETZNER_SSH_KEY. El 22 tiene que estar abierto
       # en el firewall de Hetzner.
-      - name: Publicar en Hetzner (QA y PROD)
+      - name: Publicar en Hetzner (QA y, si está, PROD)
         if: steps.changes.outputs.need_deploy == 'true'
         env:
           SSH_KEY: ${{ secrets.HETZNER_SSH_KEY }}
@@ -214,7 +215,7 @@ jobs:
         run: |
           set -euo pipefail
           [ -n "$QA_HOST" ] || { echo "::error::Falta el secreto HETZNER_HOST (servidor de QA)"; exit 1; }
-          [ -n "$PROD_HOST" ] || { echo "::error::Falta el secreto HETZNER_PROD_HOST (servidor de producción)"; exit 1; }
+          [ -n "$PROD_HOST" ] || echo "::notice::Sin HETZNER_PROD_HOST: se despliega solo en QA"
           mkdir -p ~/.ssh
           printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
@@ -222,7 +223,7 @@ jobs:
           ssh-keygen -y -f ~/.ssh/id_ed25519 | ssh-keygen -lf -
           SSH_OPTS="-i $HOME/.ssh/id_ed25519 -o IdentitiesOnly=yes -o BatchMode=yes"
           on() { local h=$1; shift; ssh $SSH_OPTS "$USER@$h" "$@"; }
-          for h in "$QA_HOST" "$PROD_HOST"; do
+          for h in "$QA_HOST" $PROD_HOST; do
             # Sin el chequeo, si el 22 no contesta ssh-keyscan corta el job sin decir nada
             keys=$(ssh-keyscan -T 15 -H "$h" 2>/dev/null || true)
             [ -n "$keys" ] || { echo "::error::No se llega al SSH de $h. ¿Es la IP del servidor? ¿El firewall deja entrar al 22?"; exit 1; }
@@ -238,7 +239,7 @@ jobs:
           [ "$COMPOSE_CHANGED" = "true" ] && compose_up=true
 
           # --- Imágenes (process-backed y general): a los dos servidores ---
-          for h in "$QA_HOST" "$PROD_HOST"; do
+          for h in "$QA_HOST" $PROD_HOST; do
             for name in $services; do
               echo "Load image $name → $h"
               docker save "$name" | gzip | on "$h" "gunzip | docker load"
@@ -258,7 +259,9 @@ jobs:
           }
           if [ "$INFRA" = "true" ]; then
             sync_infra "$QA_HOST" --include="$QA_DOMAIN.caddy" --exclude='*'
-            sync_infra "$PROD_HOST" --exclude="$QA_DOMAIN.caddy"
+            if [ -n "$PROD_HOST" ]; then
+              sync_infra "$PROD_HOST" --exclude="$QA_DOMAIN.caddy"
+            fi
           fi
 
           # --- Estáticos: solo en QA, /opt/web/www/<name>.$QA_DOMAIN/ ---
@@ -285,7 +288,7 @@ jobs:
           EOF
 
           # --- Compose / Caddy, en cada servidor ---
-          for h in "$QA_HOST" "$PROD_HOST"; do
+          for h in "$QA_HOST" $PROD_HOST; do
             if [ "$compose_up" = "true" ]; then
               if [ -n "$services" ] && [ "$COMPOSE_CHANGED" = "true" ]; then
                 # --remove-orphans: baja contenedores de servicios que se sacaron del compose
