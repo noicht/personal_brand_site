@@ -1,7 +1,7 @@
 # Caddy en el VPS: /etc/caddy/Caddyfile
 # Cada dominio vive en sites/<dominio>.caddy
 {
-	# Certificados bajo demanda para *.qa.example.com (sites/qa.example.com.caddy).
+	# Certificados bajo demanda para *.qa.martincabrera.dev (sites/qa.martincabrera.dev.caddy).
 	# Caddy solo pide el certificado si el sitio ya está publicado en www/<host>/.
 	on_demand_tls {
 		ask http://localhost:5555/check
@@ -12,7 +12,7 @@
 # El dominio de QA tiene que coincidir con QA_DOMAIN (workflows y packages/kit/src/host.js).
 http://localhost:5555 {
 	@published {
-		expression {query.domain}.endsWith('.qa.example.com')
+		expression {query.domain}.endsWith('.qa.martincabrera.dev')
 		file {
 			root /srv
 			try_files /{query.domain}/index.html
