@@ -29,7 +29,7 @@ env:
   # Producción (HETZNER_PROD_HOST) se promueve a mano desde QA (promote.yml).
   # Tiene que coincidir con promote.yml, Sitios/packages/kit/src/host.js y Sitios/infra/ (Caddyfile
   # y sites/<QA_DOMAIN>.caddy). Ver Sitios/docs/github-actions.md.
-  QA_DOMAIN: qa.example.com
+  QA_DOMAIN: qa.5-222-14-144.sslip.io
 
 jobs:
   deploy:

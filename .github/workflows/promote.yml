@@ -2,7 +2,7 @@ name: Promover a producción
 
 # Manual: Actions → Promover a producción → Run workflow.
 # El push a main publica solo en QA (deploy.yml). Este workflow copia a producción lo que ya está en
-# <cliente>.qa.example.com, sin volver a buildear: sale exactamente lo que se revisó en QA.
+# <cliente>.qa.5-222-14-144.sslip.io, sin volver a buildear: sale exactamente lo que se revisó en QA.
 # Hace falta `domain` en clients/<cliente>/site.json e infra/sites/<dominio>.caddy en main.
 # QA (HETZNER_HOST) y producción (HETZNER_PROD_HOST) son servidores distintos: el build de QA pasa
 # por el runner a incoming/ en producción, y ahí lo publica Sitios/infra/promote.sh.
@@ -29,7 +29,7 @@ concurrency:
 
 env:
   # Igual que en deploy.yml
-  QA_DOMAIN: qa.example.com
+  QA_DOMAIN: qa.5-222-14-144.sslip.io
 
 jobs:
   promote:
