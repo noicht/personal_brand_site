@@ -1,0 +1,12 @@
+# Producción de n0icht en la misma instancia que QA: www.martincabrera.dev sirve el build que el
+# deploy deja en www/n0icht.qa.martincabrera.dev/. Cada push a main que toca el sitio lo actualiza
+# directo, sin pasar por "Promover a producción". Si más adelante hay un servidor de producción
+# separado, este bloque pasa a servir www/www.martincabrera.dev/ (ver docs/hetzner.md).
+www.martincabrera.dev {
+	import estatico n0icht.qa.martincabrera.dev
+}
+
+# La raíz redirige a www (URL canónica)
+martincabrera.dev {
+	redir https://www.martincabrera.dev{uri} permanent
+}

@@ -16,11 +16,10 @@ export const site = {
   title: "Martín Cabrera · n0icht | Backend & system design engineer",
   description:
     "Martín Cabrera (n0icht), software engineer focused on backend and system design. I design, build, ship and operate production systems, from zero to production.",
-  // TODO(content): origen de producción (https://dominio), cuando exista. Habilita canonical,
-  // og:url, og:image y twitter:image; tiene que coincidir con `domain` de site.json,
-  // `static/robots.txt` y `static/sitemap.xml` (ver `release.test.js` y el README,
-  // "Salir a producción").
-  url: "",
+  // Origen de producción. Habilita canonical, og:url, og:image y twitter:image; tiene que
+  // coincidir con `domain` de site.json, `static/robots.txt` y `static/sitemap.xml`
+  // (ver `release.test.js` y el README, "Salir a producción").
+  url: "https://www.martincabrera.dev",
   locale: "en_US",
   logo: "/brand/logo-b-glyph-mark.svg",
   ogImage: {

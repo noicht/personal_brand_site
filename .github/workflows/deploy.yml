@@ -258,9 +258,12 @@ jobs:
               Sitios/infra/sites/ "$USER@$h:/opt/web/sites/"
           }
           if [ "$INFRA" = "true" ]; then
-            sync_infra "$QA_HOST" --include="$QA_DOMAIN.caddy" --exclude='*'
             if [ -n "$PROD_HOST" ]; then
+              sync_infra "$QA_HOST" --include="$QA_DOMAIN.caddy" --exclude='*'
               sync_infra "$PROD_HOST" --exclude="$QA_DOMAIN.caddy"
+            else
+              # Un solo servidor: tiene QA y los bloques de los dominios propios
+              sync_infra "$QA_HOST"
             fi
           fi
 
